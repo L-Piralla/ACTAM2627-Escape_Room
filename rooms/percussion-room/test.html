@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Percussion – audio test</title>
+  <script src="game.js"></script>
+  <script src="audio.js"></script>
+</head>
+<body>
+  <h1>Audio test</h1>
+  <p id="msg">Premi un bottone.</p>
+  <button data-part="kick">kick</button>
+  <button data-part="snare">snare</button>
+  <button data-part="closed_hat">closed hat</button>
+  <button data-part="open_hat">open hat</button>
+  <button data-part="tom_high">tom high</button>
+  <button data-part="tom_low">tom low</button>
+  <button data-part="ride">ride</button>
+  <button data-part="crash">crash</button>
+  <hr>
+  <button id="g-play">▶ groove (loop)</button>
+  <button id="g-stop">■ stop</button>
+  <script>
+    let gSrc = null;
+    g_play = document.getElementById('g-play');
+    g_play.onclick = async () => {
+      if (gSrc) gSrc.stop();
+      getCtx().resume();
+      const buf = await window.getGrooveBuffer(window.newGame());
+      gSrc = audioCtx.createBufferSource();
+      gSrc.buffer = buf; gSrc.loop = true;
+      gSrc.connect(audioCtx.destination); gSrc.start();
+    };
+    document.getElementById('g-stop').onclick = () => { if (gSrc) { gSrc.stop(); gSrc = null; } };
+  </script>
+  <script>
+    document.querySelectorAll('button[data-part]').forEach(b => b.onclick = async () => {
+      const t = performance.now();
+      try {
+        await playPart(b.dataset.part);
+        msg.textContent = b.textContent + ': caricato+avviato in ' + Math.round(performance.now() - t) + ' ms';
+      } catch (e) {
+        msg.textContent = 'ERRORE: ' + e.message;
+      }
+    });
+  </script>
+</body>
+</html>
