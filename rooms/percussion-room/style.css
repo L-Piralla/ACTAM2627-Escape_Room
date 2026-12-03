@@ -1,12 +1,90 @@
 /* =========================================================
-   Template room – room-specific styles
+   Percussion room – room-specific styles
    Shared styles (palette, .card, .banner, .intro, .status, .key, #win, .shake)
    live in shared/base.css: only add what this room needs.
    ========================================================= */
 
-/* ---------- Puzzle ---------- */
-#puzzle-area { min-height: 120px; }
+/* ---------- Groove player (stays visible while scrolling) ---------- */
+.player { position: sticky; top: 8px; z-index: 5; }
+.player-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.player .status { margin-top: 8px; }
+.loop { display: flex; align-items: center; gap: 6px; font-style: italic; cursor: pointer; }
+.key:disabled { opacity: .45; cursor: default; transform: none; filter: none; }
+
+/* ---------- Game 1: candidate pieces ---------- */
+.hint { color: var(--soft); font-style: italic; margin-bottom: 14px; }
+
+.cands { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.cand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  padding: 12px 8px;
+  background: #fff;
+}
+.cand.picked { background: var(--gold); }
+.cand label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-style: italic; }
+.cand input { width: 18px; height: 18px; accent-color: var(--wine); }
+
+.play {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.play:hover { background: var(--gold); }
+.play svg   { width: 18px; height: 18px; fill: var(--ink); }
+
+.submit-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+
+/* ---------- Game 2: variants ---------- */
+.variant-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.variant-row legend { font-weight: bold; padding: 0 6px; background: #fff; }
+.variant { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 2px; border-radius: 4px; }
+.variant:has(input:checked) { background: var(--gold); }
+.variant label { display: flex; align-items: center; gap: 4px; font-size: 14px; font-style: italic; cursor: pointer; }
+.variant input { accent-color: var(--wine); }
+.mark.right { color: var(--ok); }
+.mark.wrong { color: var(--bad); }
+
+/* ---------- Game 3: step sequencer ---------- */
+.tempo { font-style: italic; margin-bottom: 8px; }
+.bar { margin-bottom: 14px; overflow-x: auto; }
+.bar h3 { font-size: 15px; margin-bottom: 6px; }
+.seq-row { display: grid; grid-template-columns: 110px repeat(16, minmax(16px, 1fr)); gap: 3px; margin-bottom: 3px; align-items: center; }
+.seq-name { font-style: italic; font-size: 14px; }
+.step { height: 28px; border: 1px solid #b5a999; border-radius: 3px; background: #fff; cursor: pointer; padding: 0; }
+.step.beat { border: 2px solid var(--ink); }
+.step[aria-pressed="true"] { background: var(--wine); }
+.step:disabled { cursor: default; }
+.errors { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-style: italic; }
+.errors .right { color: var(--ok); }
+.errors .wrong { color: var(--bad); }
+
+/* ---------- Locked games ---------- */
+.locked > :not(h2) { display: none; }
+.locked { opacity: .6; }
+.locked .lock-note { display: block; color: var(--soft); font-style: italic; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
+  .cands { grid-template-columns: repeat(2, 1fr); }
+  .seq-row { grid-template-columns: 70px repeat(16, minmax(16px, 1fr)); gap: 2px; }
+  .seq-name { font-size: 12px; }
 }

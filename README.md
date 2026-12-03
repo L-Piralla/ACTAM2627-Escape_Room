@@ -103,4 +103,6 @@ location.href = '../<stanza_successiva>/index.html';
 
 ## Run
 
-Non serve nessun server né build: si apre `rooms/<stanza>/index.html` direttamente nel browser.
+Non serve nessuna build. La maggior parte delle stanze si apre direttamente nel browser (`rooms/<stanza>/index.html`).
+
+La stanza `percussion-room` carica dei campioni audio, quindi va servita da un web server statico qualsiasi, lanciato dalla radice del progetto. Per esempio `npx serve` (oppure l'estensione Live Server di VS Code), poi si apre `rooms/percussion-room/index.html` dall'indirizzo mostrato.

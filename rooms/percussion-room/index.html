@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO: room title -->
-  <title>Room # – Drums and percussions</title>
+  <title>Stanza 2 – Drums and percussions</title>
 
   <link rel="stylesheet" href="../../shared/base.css">
   <link rel="stylesheet" href="style.css">
 
   <script src="../../shared/doodles.js" defer></script>
+  <script src="game.js" defer></script>
+  <script src="audio.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body>
@@ -20,40 +21,71 @@
   <main>
     <!-- Header -->
     <header class="banner">
-      <h1>Stanza N 2: Percussion timbres</h1>
+      <h1>Stanza 2: Percussion timbres</h1>
       <p>♪ Learn about percussion timbres, tuning and features. ♪</p>
     </header>
+
+    <!-- Target groove player: always visible -->
+    <section class="card player" id="player">
+      <h2>The target groove</h2>
+      <div class="player-bar">
+        <button class="key go" id="g-play" type="button">▶ Play</button>
+        <button class="key" id="g-pause" type="button" disabled>❚❚ Pause</button>
+        <label class="loop"><input type="checkbox" id="g-loop" checked> Loop</label>
+      </div>
+      <div class="status" id="status-player" role="status" aria-live="polite"></div>
+    </section>
 
     <!-- Intro: story + rules -->
     <section class="card intro">
       <h2>Di cosa si tratta</h2>
-      <p>Can you listen to this drumkit and tune yours to sound like the target one? Pitches, timbres, dynamics, everyting interacts to form a drumkit sound.</p>
+      <p>Can you listen to this drumkit and rebuild its groove? Every piece has its own voice, and together they make the drumkit sound.</p>
 
       <h2 class="how">Come uscire</h2>
       <ol>
         <li>Find how many and which pieces the drum has.</li>
-        <li>Tune each individual piece to sound like the target.</li>
+        <li>Find which version of each piece is playing.</li>
         <li>Reproduce the groove.</li>
       </ol>
     </section>
 
-    <!-- Puzzle: put the room's interactive content here -->
-    <section class="card" id="drum-comp">
-      <h2>Drumkit composition</h2>
-      <div id="puzzle-area"></div>
-      <div class="status" id="status" role="status" aria-live="polite"></div>
+    <!-- Game 1: kit composition -->
+    <section class="card" id="game1">
+      <h2>1 · Drumkit composition</h2>
+      <p class="hint">Listen to the groove, then tick every piece you can hear. Press a button to hear what that piece sounds like.</p>
+      <div class="cands" id="cands"></div>
+      <div class="submit-row">
+        <button class="key go" id="g1-submit" type="button">Submit</button>
+      </div>
+      <div class="status" id="status-1" role="status" aria-live="polite"></div>
     </section>
 
-    <section class="card" id="tune-drum">
-      <h2>Tune the components</h2>
-      <div id="puzzle-area"></div>
-      <div class="status" id="status" role="status" aria-live="polite"></div>
+    <!-- Game 2: variants (locked until game 1 is solved) -->
+    <section class="card locked" id="game2">
+      <h2>2 · Find the right sounds</h2>
+      <div class="lock-note">🔒 Solve the previous game to unlock.</div>
+      <p class="hint">Each piece comes in several versions. Listen to them and choose the one you hear in the target groove. Play my groove puts your choices together, so you can compare it with the target above.</p>
+      <div id="variant-area"></div>
+      <div class="submit-row">
+        <button class="key" id="g2-mine" type="button">▶ Play my groove</button>
+        <button class="key go" id="g2-submit" type="button">Submit</button>
+      </div>
+      <div class="status" id="status-2" role="status" aria-live="polite"></div>
     </section>
 
-    <section class="card" id="groove-finder">
-      <h2>Find the groove</h2>
-      <div id="puzzle-area"></div>
-      <div class="status" id="status" role="status" aria-live="polite"></div>
+    <!-- Game 3: groovebox (locked until game 2 is solved) -->
+    <section class="card locked" id="game3">
+      <h2>3 · Find the groove</h2>
+      <div class="lock-note">🔒 Solve the previous game to unlock.</div>
+      <p class="hint">Rebuild the target groove: click a square to put a hit there, click again to remove it. Each bar has 16 steps, and the darker borders mark the four beats.</p>
+      <div id="groove-area"></div>
+      <div class="submit-row">
+        <button class="key" id="g3-mine" type="button">▶ Play my groove</button>
+        <button class="key" id="g3-copy" type="button">Copy bar 1 to bar 2</button>
+        <button class="key" id="g3-clear" type="button">Clear</button>
+        <button class="key go" id="g3-submit" type="button">Submit</button>
+      </div>
+      <div class="status" id="status-3" role="status" aria-live="polite"></div>
     </section>
   </main>
 
@@ -61,7 +93,7 @@
   <div id="win">
     <div>
       <h2>Porta aperta!</h2>
-      <p>Messaggio di vittoria.</p>
+      <p>You rebuilt the drumkit and its groove.</p>
       <button class="key go" id="next" type="button">Alla stanza successiva</button>
     </div>
   </div>
