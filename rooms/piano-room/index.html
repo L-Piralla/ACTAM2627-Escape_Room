@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room N – The Pianist</title>
+
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="../../shared/doodles.js" defer></script>
+  <script src="game.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <!-- Doodle background (filled by shared/doodles.js) -->
+  <svg id="doodles" aria-hidden="true"></svg>
+
+  <main>
+    <!-- Header -->
+    <header class="banner">
+      <h1>Room N: The Pianist</h1>
+      <p>♪ Hands, meter, key and chords. ♪</p>
+    </header>
+
+    <!-- Target track player: always visible -->
+    <section class="card player" id="player">
+      <h2>Reference track</h2>
+      <div class="player-bar">
+        <button class="key go" id="g-play" type="button">▶ Play</button>
+        <button class="key" id="g-pause" type="button" disabled>❚❚ Pause</button>
+        <label class="loop"><input type="checkbox" id="g-loop" checked> Loop</label>
+      </div>
+      <div class="status" id="status-player" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Intro: story + rules -->
+    <section class="card intro">
+      <h2>The story</h2>
+      <p>I'm the band's pianist. Harmony is the skeleton of a song: it gives color to a melody. The left hand plays low chords and bass, the right hand sings the melody.</p>
+
+      <h2 class="how">How to escape</h2>
+      <ol>
+        <li>Tell the left hand from the right.</li>
+        <li>Spot the meter (duple or triple) and the key (major or minor).</li>
+        <li>Recognize the chords.</li>
+        <li>Write the reference track on the piano and press OK.</li>
+      </ol>
+    </section>
+
+    <!-- Game 1: left and right hand -->
+    <section class="card" id="game1">
+      <h2>1 · Left and right hand</h2>
+      <p class="hint">Listen to the full piece, then to each block with ▶. Drag each block to a hand (or tap the block, then the hand). Bass goes left, melody goes right. Three pieces, then the reference track.</p>
+      <div id="hands-area"></div>
+      <div class="submit-row">
+        <button class="key go" id="g1-submit" type="button">Check</button>
+      </div>
+      <div class="status" id="status-1" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Game 2: meter and mode (locked until game 1 is solved) -->
+    <section class="card locked" id="game2">
+      <h2>2 · Meter and key</h2>
+      <div class="lock-note">🔒 Solve the previous game to unlock.</div>
+      <p class="hint">Listen to each melody. Is the meter duple (strong beat every 2, like a march) or triple (every 3, like a waltz)? Is the key major (bright) or minor (dark)? Three melodies, then the reference track.</p>
+      <div id="rhythm-area"></div>
+      <div class="submit-row">
+        <button class="key go" id="g2-submit" type="button">Confirm</button>
+      </div>
+      <div class="status" id="status-2" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Game 3: chords (locked until game 2 is solved) -->
+    <section class="card locked" id="game3">
+      <h2>3 · Chords</h2>
+      <div class="lock-note">🔒 Solve the previous game to unlock.</div>
+      <p class="hint">A chord is three notes played together. Listen and pick the three notes you hear out of five. Five practice chords (major, minor, sus4, diminished, augmented), then one from the reference track.</p>
+      <div id="chord-area"></div>
+      <div class="submit-row">
+        <button class="key go" id="g3-submit" type="button">Confirm</button>
+      </div>
+      <div class="status" id="status-3" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Game 4: write the track (locked until game 3 is solved) -->
+    <section class="card locked" id="game4">
+      <h2>4 · Write the track</h2>
+      <div class="lock-note">🔒 Solve the previous game to unlock.</div>
+      <p class="hint">Rewrite the reference track: 4 bars, any order. Pick a box, then play the keys. Left hand: a chord. Right hand: two melody notes. No right or wrong: press OK when ready.</p>
+      <div id="track-area"></div>
+      <div class="submit-row">
+        <button class="key" id="g4-mine" type="button">▶ Play mine</button>
+        <button class="key" id="g4-clear" type="button">Clear box</button>
+        <button class="key go" id="g4-submit" type="button">OK</button>
+      </div>
+      <div class="status" id="status-4" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Win screen: shown by winRoom() in main.js -->
+  <div id="win">
+    <div>
+      <h2>Door open!</h2>
+      <p>You heard the original. The final beat can start!</p>
+      <button class="key go" id="next" type="button">Next room</button>
+    </div>
+  </div>
+
+</body>
+</html>

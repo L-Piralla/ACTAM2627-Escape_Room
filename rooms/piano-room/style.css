@@ -1,0 +1,87 @@
+/* =========================================================
+   Piano room – room-specific styles
+   Shared styles (palette, .card, .banner, .intro, .status, .key, #win, .shake)
+   live in shared/base.css: only add what this room needs.
+   ========================================================= */
+
+/* ---------- Track player (stays visible while scrolling) ---------- */
+.player { position: sticky; top: 8px; z-index: 5; }
+.player-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.player .status { margin-top: 8px; }
+.loop { display: flex; align-items: center; gap: 6px; font-style: italic; cursor: pointer; }
+.key { padding: 12px 22px; font-size: 18px; }
+.key:disabled { opacity: .45; cursor: default; transform: none; filter: none; }
+
+/* ---------- Games: common parts ---------- */
+.hint { color: var(--soft); font-style: italic; margin-bottom: 14px; }
+.submit-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.help { color: var(--soft); font-style: italic; font-size: 14px; }
+.round { font-style: italic; color: var(--wine); margin-bottom: 8px; }
+.listen { display: flex; align-items: center; gap: 14px; border: 1px solid var(--ink); border-radius: 4px; padding: 10px 12px; margin-bottom: 10px; background: #fff; font-style: italic; }
+.listen span { flex: 1; }
+
+.play {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.play:hover { background: var(--gold); }
+.play svg   { width: 18px; height: 18px; fill: var(--ink); }
+
+/* ---------- Game 1: blocks and hands ---------- */
+.blk { display: flex; align-items: center; gap: 10px; border: 1px solid var(--ink); background: #fff; border-radius: 4px; padding: 8px 10px; cursor: grab; font-style: italic; }
+.blk.sel { outline: 3px solid var(--gold); }
+.blk .play { width: 38px; height: 38px; }
+.pool { display: flex; gap: 10px; flex-wrap: wrap; min-height: 58px; margin: 14px 0; align-items: center; }
+.zones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.zone { border: 2px dashed var(--ink); border-radius: 6px; padding: 10px; min-height: 130px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; background: rgba(255,255,255,.5); }
+
+/* ---------- Games 2 and 3: notes and chord slots ---------- */
+.notes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+.nk { min-width: 80px; padding: 16px 10px; }
+.nk.sel { background: var(--gold); }
+.nk.bad { opacity: .4; text-decoration: line-through; }
+.count { text-align: center; font-style: italic; color: var(--soft); }
+.slots { display: flex; gap: 10px; justify-content: center; align-items: center; margin: 12px 0; flex-wrap: wrap; }
+.slot { min-width: 80px; height: 56px; padding: 0 8px; border: 2px solid var(--ink); background: #fff; display: grid; place-items: center; font-size: 18px; color: var(--wine); }
+.slot.q { border-style: dashed; }
+#sl { cursor: pointer; }
+
+/* ---------- Game 4: bars and piano ---------- */
+.listen-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.listen-row .key { padding: 8px 14px; font-size: 15px; }
+.score { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
+.bar { border: 1px solid var(--ink); border-radius: 4px; background: #fff; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.bar-h { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bar-h b { font-weight: normal; font-style: italic; color: var(--wine); }
+.bar-h span { display: flex; gap: 4px; }
+.hand { font-size: 12px; font-style: italic; color: var(--soft); }
+.cells { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cell { min-height: 46px; padding: 4px; border: 2px dashed var(--ink); border-radius: 4px; background: var(--card); font: 14px/1.25 Georgia, serif; color: var(--wine); cursor: pointer; text-align: center; }
+.cell.full { border-style: solid; }
+.cell.cur { outline: 3px solid var(--gold); outline-offset: 1px; background: #fff; }
+.cell.wide { grid-column: 1 / -1; }
+.piano-wrap { overflow-x: auto; padding-bottom: 6px; }
+.piano { position: relative; display: flex; width: max-content; }
+.pk { cursor: pointer; padding: 0; font: inherit; }
+.wk { width: 38px; height: 150px; border: 1px solid var(--ink); background: #fff; display: flex; align-items: flex-end; justify-content: center; }
+.wk span { font-size: 10px; color: var(--soft); padding-bottom: 6px; }
+.bk { position: absolute; top: 0; width: 24px; height: 92px; z-index: 2; border: 1px solid var(--ink); background: var(--ink); }
+.pk.on { background: var(--ok); }
+
+/* ---------- Locked games ---------- */
+.locked > :not(h2) { display: none; }
+.locked { opacity: .6; }
+.lock-note { display: none; }
+.locked .lock-note { display: block; color: var(--soft); font-style: italic; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .score { grid-template-columns: 1fr 1fr; }
+  .zones { grid-template-columns: 1fr; }
+}
